@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Runner Core — Tập bổ trợ Core &amp; Sức mạnh cho người chạy bộ</title>
+  <meta name="description" content="Ứng dụng tập bổ trợ Core &amp; Strength cho người chạy bộ: hồ sơ cơ bản, đánh giá trình độ PB 5 bậc minh bạch, giáo án phòng chấn thương cá nhân hóa và màn hình tập kiểu Strava." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== VIEW 0: BASIC PROFILE ONBOARDING (NO RANKING) ==================== -->
+    <section id="viewOnboarding" class="view view-fullscreen" aria-label="Khảo sát hồ sơ cơ bản">
+      <div class="onboard-shell">
+        <div class="onboard-top">
+          <div class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                <path d="M4 17l5 1l.75 -1.5" />
+                <path d="M15 21l0 -4l-4 -3l1 -6" />
+                <path d="M7 12l0 -3l5 -1l3 3l3 1" />
+              </svg>
+            </span>
+            <span class="brand-text">RUNNER<span>CORE</span></span>
+          </div>
+          <button type="button" class="btn-skip-survey" id="skipSurveyBtn">Bỏ qua</button>
+        </div>
+
+        <div class="onboard-progress-wrap">
+          <div class="onboard-step-text" id="onboardStepText">Hồ sơ cơ bản • Bước 1 / 3</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="onboardProgressBar" style="width: 33%"></div>
+          </div>
+        </div>
+
+        <div class="onboard-steps-container">
+          <!-- Step 1: Height, Weight & Gender -->
+          <div class="onboard-step active" data-step="1">
+            <p class="kicker">HỒ SƠ CƠ BẢN</p>
+            <h1>Chỉ số cơ thể &amp; giới tính</h1>
+            <p class="hero-sub">Dùng để thiết lập hồ sơ cá nhân và thang đánh giá phù hợp.</p>
+
+            <div class="input-card-grid">
+              <label class="metric-input-card">
+                <span>Chiều cao (cm)</span>
+                <input type="number" id="inputHeight" min="120" max="220" value="168" inputmode="numeric" />
+              </label>
+              <label class="metric-input-card">
+                <span>Cân nặng (kg)</span>
+                <input type="number" id="inputWeight" min="35" max="150" value="62" inputmode="numeric" />
+              </label>
+            </div>
+
+            <div class="bmi-preview" id="bmiPreview">
+              <span>Chỉ số BMI</span>
+              <strong id="bmiPreviewVal">22.0 • Cân đối</strong>
+            </div>
+
+            <div class="field-block">
+              <span class="field-label">Giới tính</span>
+              <div class="pill-choice-row" data-basic-choice="gender">
+                <button type="button" class="pill-choice selected" data-value="male">Nam</button>
+                <button type="button" class="pill-choice" data-value="female">Nữ</button>
+                <button type="button" class="pill-choice" data-value="skip">Bỏ qua</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Main Goal -->
+          <div class="onboard-step" data-step="2">
+            <p class="kicker">MỤC TIÊU</p>
+            <h1>Mục tiêu tập bổ trợ của bạn?</h1>
+            <p class="hero-sub">Ưu tiên các nhóm bài tập phục vụ đúng định hướng chạy bộ.</p>
+
+            <div class="choice-grid" data-basic-choice="goal">
+              <button type="button" class="choice-card selected" data-value="endurance">
+                <strong>💪 Tăng sức bền</strong>
+                <span>Duy trì tư thế ổn định ở cự ly dài</span>
+              </button>
+              <button type="button" class="choice-card" data-value="pb">
+                <strong>⚡ Cải thiện PB</strong>
+                <span>Tối ưu lực đẩy, đánh tay và tốc độ</span>
+              </button>
+              <button type="button" class="choice-card" data-value="injury">
+                <strong>🛡️ Phòng chấn thương</strong>
+                <span>Bảo vệ khớp gối, hông, lưng dưới và cổ chân</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Weekly Strength Sessions -->
+          <div class="onboard-step" data-step="3">
+            <p class="kicker">TẦN SUẤT BỔ TRỢ</p>
+            <h1>Số buổi bổ trợ mỗi tuần?</h1>
+            <p class="hero-sub">Sắp xếp lịch tập cân đối xen kẽ ngày chạy của bạn.</p>
+
+            <div class="choice-grid" data-basic-choice="strengthDays">
+              <button type="button" class="choice-card" data-value="2">
+                <strong>2 buổi / tuần</strong>
+                <span>Nhẹ nhàng, dễ duy trì đều đặn</span>
+              </button>
+              <button type="button" class="choice-card selected" data-value="3">
+                <strong>3 buổi / tuần (Khuyên dùng)</strong>
+                <span>Cân bằng sức mạnh toàn thân và phục hồi</span>
+              </button>
+              <button type="button" class="choice-card" data-value="4">
+                <strong>4 buổi / tuần</strong>
+                <span>Đầy đủ 4 nhóm cơ và giãn cơ chuyên sâu</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="onboard-footer">
+          <button type="button" class="btn-onboard-back hidden" id="onboardBackBtn">← Quay lại</button>
+          <button type="button" class="btn-strava-start" id="onboardNextBtn">
+            <span id="onboardNextLabel">TIẾP TỤC</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 0B: DEDICATED LEVEL ASSESSMENT (PB + VOLUME + STRENGTH) ==================== -->
+    <section id="viewAssessment" class="view view-fullscreen" aria-label="Đánh giá trình độ chạy bộ">
+      <div class="onboard-shell">
+        <div class="onboard-top">
+          <button type="button" class="back-btn" id="assessCloseBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="18" height="18">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span>Đóng</span>
+          </button>
+          <span class="detail-level-pill" id="assessStepBadge">Phần 1 / 3</span>
+        </div>
+
+        <div class="onboard-progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="assessProgressBar" style="width: 33%"></div>
+          </div>
+        </div>
+
+        <div class="onboard-steps-container">
+          <!-- Part 1: Distance Toggles + iOS Scroll Wheel PB Pickers -->
+          <div class="assess-step active" data-assess-step="1">
+            <p class="kicker">THÀNH TÍCH CÁ NHÂN (PB)</p>
+            <h1>Chọn cự ly bạn đã chinh phục</h1>
+            <p class="hero-sub">Chọn các cự ly từng chạy để ghi nhận thành tích cá nhân tốt nhất.</p>
+
+            <div class="dist-toggle-grid" id="distToggleGrid">
+              <button type="button" class="dist-toggle-btn" data-dist="5k">
+                <span class="dist-check">✓</span>
+                <strong>5K</strong>
+              </button>
+              <button type="button" class="dist-toggle-btn" data-dist="10k">
+                <span class="dist-check">✓</span>
+                <strong>10K</strong>
+              </button>
+              <button type="button" class="dist-toggle-btn" data-dist="21k">
+                <span class="dist-check">✓</span>
+                <strong>Half (21K)</strong>
+              </button>
+              <button type="button" class="dist-toggle-btn" data-dist="42k">
+                <span class="dist-check">✓</span>
+                <strong>Full (42K)</strong>
+              </button>
+              <button type="button" class="dist-toggle-btn dist-toggle-none" data-dist="none">
+                <span class="dist-check">✓</span>
+                <strong>Chưa từng chạy / đo PB</strong>
+              </button>
+            </div>
+
+            <div class="pb-wheel-container" id="pbWheelContainer">
+              <!-- Dynamically rendered iOS Scroll Wheel Pickers for ticked distances -->
+            </div>
+          </div>
+
+          <!-- Part 2: Volume & Experience -->
+          <div class="assess-step" data-assess-step="2">
+            <p class="kicker">KHỐI LƯỢNG &amp; KINH NGHIỆM</p>
+            <h1>Thói quen chạy bộ hiện tại</h1>
+            <p class="hero-sub">Giúp đánh giá nền tảng sức bền và tần suất vận động của bạn.</p>
+
+            <div class="field-block">
+              <span class="field-label">Thâm niên chạy bộ liên tục</span>
+              <div class="pill-choice-grid" data-assess-choice="tenure">
+                <button type="button" class="pill-choice selected" data-value="new">Mới tập (&lt;3 tháng)</button>
+                <button type="button" class="pill-choice" data-value="3to6m">3 – 6 tháng</button>
+                <button type="button" class="pill-choice" data-value="6to18m">6 – 18 tháng</button>
+                <button type="button" class="pill-choice" data-value="over18m">Trên 18 tháng</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <span class="field-label">Số buổi chạy mỗi tuần</span>
+              <div class="pill-choice-grid" data-assess-choice="runsPerWeek">
+                <button type="button" class="pill-choice selected" data-value="1to2">1 – 2 buổi</button>
+                <button type="button" class="pill-choice" data-value="3">3 buổi</button>
+                <button type="button" class="pill-choice" data-value="4to5">4 – 5 buổi</button>
+                <button type="button" class="pill-choice" data-value="over5">Trên 5 buổi</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <span class="field-label">Tổng km trung bình mỗi tuần</span>
+              <div class="pill-choice-grid" data-assess-choice="weeklyKm">
+                <button type="button" class="pill-choice selected" data-value="under10">&lt; 10 km</button>
+                <button type="button" class="pill-choice" data-value="10to20">10 – 20 km</button>
+                <button type="button" class="pill-choice" data-value="20to35">20 – 35 km</button>
+                <button type="button" class="pill-choice" data-value="35to55">35 – 55 km</button>
+                <button type="button" class="pill-choice" data-value="over55">&gt; 55 km</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <span class="field-label">Lần chạy xa nhất từ trước đến nay (km)</span>
+              <div class="pill-choice-grid" data-assess-choice="longestRun">
+                <button type="button" class="pill-choice selected" data-value="under5">Dưới 5 km</button>
+                <button type="button" class="pill-choice" data-value="5to10">5 – 10 km</button>
+                <button type="button" class="pill-choice" data-value="10to21">10 – 21 km</button>
+                <button type="button" class="pill-choice" data-value="21to30">21 – 30 km</button>
+                <button type="button" class="pill-choice" data-value="30to42">30 – 42 km</button>
+                <button type="button" class="pill-choice" data-value="over42">Trên 42 km</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part 3: Strength Background & Injuries -->
+          <div class="assess-step" data-assess-step="3">
+            <p class="kicker">NỀN TẢNG THỂ LỰC</p>
+            <h1>Bổ trợ &amp; vùng hay đau mỏi</h1>
+            <p class="hero-sub">Điều chỉnh độ khó và ưu tiên bài tập phòng ngừa chấn thương.</p>
+
+            <div class="field-block">
+              <span class="field-label">Tần suất tập gym / core hiện tại</span>
+              <div class="pill-choice-grid" data-assess-choice="gymFreq">
+                <button type="button" class="pill-choice selected" data-value="never">Chưa bao giờ</button>
+                <button type="button" class="pill-choice" data-value="sometimes">Thỉnh thoảng</button>
+                <button type="button" class="pill-choice" data-value="1to2">1 – 2 buổi/tuần</button>
+                <button type="button" class="pill-choice" data-value="over2">Trên 2 buổi/tuần</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <span class="field-label">Tự đánh giá sức mạnh chân &amp; core</span>
+              <div class="pill-choice-row" data-assess-choice="strengthSelf">
+                <button type="button" class="pill-choice" data-value="weak">Dễ mỏi</button>
+                <button type="button" class="pill-choice selected" data-value="normal">Bình thường</button>
+                <button type="button" class="pill-choice" data-value="strong">Khỏe</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <span class="field-label">Vùng hay đau mỏi / từng chấn thương (chọn nhiều)</span>
+              <div class="injury-chip-grid" id="injuryChipGrid">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Part 4: Animated Bell-Curve Distribution Result -->
+          <div class="assess-step" data-assess-step="4">
+            <div class="result-rank-card" id="assessResultCard">
+              <p class="kicker">KẾT QUẢ ĐỊNH VỊ TRÌNH ĐỘ</p>
+              <div class="result-rank-header">
+                <span class="result-rank-emoji" id="assessResultBadge">🔥</span>
+                <h1 id="assessResultRank">Phong trào mạnh</h1>
+              </div>
+              <div class="score-pill-lg" id="assessTotalScore">Tổng điểm: 64 / 100</div>
+
+              <!-- Easter Egg: Special Standalone Sĩ Vương Card (hidden unless strict max-spam triggered) -->
+              <div class="sivuong-card hidden" id="siVuongCard">
+                <div class="sivuong-shimmer" aria-hidden="true"></div>
+                <span class="sivuong-pill">✨ DANH HIỆU ẨN ĐÃ MỞ KHÓA ✨</span>
+                <div class="sivuong-emblem">👑</div>
+                <h2 class="sivuong-title">SĨ VƯƠNG</h2>
+                <p class="sivuong-copy">
+                  Phát hiện chiến thần bấm max toàn tập! Thông số vượt ngoài thang đo nhân loại — hệ thống xin kính tặng danh hiệu <strong>Sĩ Vương</strong> và tự động áp dụng giáo án <strong>Chuyên nghiệp (60s/bài)</strong>.
+                </p>
+              </div>
+
+              <!-- Animated Bell-Curve Positioning Chart -->
+              <div class="bell-chart-card" id="bellChartCard">
+                <div class="bell-chart-stage">
+                  <svg class="bell-svg" viewBox="0 0 340 130" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="bellGradZones" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#94a3b8" />
+                        <stop offset="28%" stop-color="#38bdf8" />
+                        <stop offset="55%" stop-color="#b8ff3b" />
+                        <stop offset="76%" stop-color="#fc4c02" />
+                        <stop offset="100%" stop-color="#facc15" />
+                      </linearGradient>
+                      <clipPath id="bellProgressClip">
+                        <rect id="bellClipRect" x="0" y="0" width="0" height="130" />
+                      </clipPath>
+                    </defs>
+                    <!-- 5 Zone vertical dividers -->
+                    <line x1="95.2" y1="18" x2="95.2" y2="112" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3" />
+                    <line x1="163.2" y1="18" x2="163.2" y2="112" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3" />
+                    <line x1="231.2" y1="18" x2="231.2" y2="112" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3" />
+                    <line x1="289" y1="18" x2="289" y2="112" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3" />
+                    <!-- Base muted bell curve -->
+                    <path d="M 6 112 C 45 112, 82 96, 118 52 C 145 20, 175 18, 202 50 C 238 92, 280 109, 334 112 L 334 112 L 6 112 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+                    <!-- Animated illuminated fill up to user's score -->
+                    <path d="M 6 112 C 45 112, 82 96, 118 52 C 145 20, 175 18, 202 50 C 238 92, 280 109, 334 112 L 334 112 L 6 112 Z" fill="url(#bellGradZones)" fill-opacity="0.34" stroke="url(#bellGradZones)" stroke-width="2.5" clip-path="url(#bellProgressClip)" />
+                    <!-- Baseline -->
+                    <line x1="6" y1="112" x2="334" y2="112" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+                  </svg>
+
+                  <!-- Animated "Vị trí của bạn" Marker -->
+                  <div class="bell-marker" id="bellMarker" style="left: 0%">
+                    <span class="bell-marker-tag">Vị trí của bạn</span>
+                    <span class="bell-marker-dot"></span>
+                    <span class="bell-marker-stem"></span>
+                  </div>
+                </div>
+
+                <!-- 5 Tier Axis Labels -->
+                <div class="bell-axis-labels" id="bellAxisLabels">
+                  <span data-rank="newbie">Newbie</span>
+                  <span data-rank="intermediate">P.Trào</span>
+                  <span data-rank="strong">P.T Mạnh</span>
+                  <span data-rank="semipro">B.Chuyên</span>
+                  <span data-rank="pro">C.Nghiệp</span>
+                </div>
+
+                <p class="bell-position-caption" id="bellPositionCaption">
+                  Đang định vị vị trí của bạn...
+                </p>
+              </div>
+
+              <div class="breakdown-list" id="assessBreakdownList"></div>
+              <div class="reason-box" id="assessReasonBox"></div>
+              <div class="result-plan-note" id="assessInjuryNote"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="onboard-footer">
+          <button type="button" class="btn-onboard-back hidden" id="assessBackBtn">← Quay lại</button>
+          <button type="button" class="btn-strava-start" id="assessNextBtn">
+            <span id="assessNextLabel">TIẾP TỤC</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="viewHome" class="view" aria-label="Trang chủ Runner Core">
+      <header class="app-header">
+        <div class="header-inner">
+          <div class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                <path d="M4 17l5 1l.75 -1.5" />
+                <path d="M15 21l0 -4l-4 -3l1 -6" />
+                <path d="M7 12l0 -3l5 -1l3 3l3 1" />
+              </svg>
+            </span>
+            <span class="brand-text">RUNNER<span>CORE</span></span>
+          </div>
+
+          <!-- Desktop Top 3-Tab Nav (shown >= 768px) -->
+          <nav class="desktop-nav" aria-label="Điều hướng chính">
+            <button type="button" class="nav-tab-btn active" data-tab="tabWorkouts">Tập ngay</button>
+            <button type="button" class="nav-tab-btn" data-tab="tabSchedule">Giáo án</button>
+            <button type="button" class="nav-tab-btn" data-tab="tabProgress">Hồ sơ</button>
+          </nav>
+
+          <div class="header-right">
+            <button type="button" class="pill-btn" id="homeSoundBtn" title="Bật/tắt âm thanh">
+              <span id="homeSoundIcon">🔊</span>
+            </button>
+            <div class="streak-pill" title="Điểm kinh nghiệm hiện tại">
+              <span class="dot-live"></span>
+              <span id="headerXpCount">0</span> XP
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="view-body">
+        <!-- Tab 1: Tập ngay (Default — Minimalist & Action-First) -->
+        <div id="tabWorkouts" class="home-tab active">
+          <!-- Today's Recommended Workout Card -->
+          <div class="today-card" id="todayWorkoutCard">
+            <div class="today-card-top">
+              <span class="today-pill" id="todayDayPill">GỢI Ý HÔM NAY</span>
+              <span class="today-dur" id="todayDurationPill">~4 phút</span>
+            </div>
+            <h1 class="today-title" id="todayWorkoutTitle">Core (Cơ bụng &amp; Lưng dưới)</h1>
+            <p class="today-desc" id="todayWorkoutDesc">30s/bài • Siết cơ lõi, giữ thẳng thân người khi chạy.</p>
+            <button type="button" class="btn-strava-start btn-compact-cta" id="todayStartBtn" data-open-group="core">
+              <span>Bắt đầu tập</span>
+            </button>
+          </div>
+
+          <div class="section-mini-head">
+            <h2>Nhóm bài tập</h2>
+            <p class="hero-sub">Chọn nhóm cơ để vào tập ngay.</p>
+          </div>
+
+          <!-- 4 Muscle Group Cards -->
+          <div class="group-grid" id="groupGrid">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Giáo án (Weekly Training & Running Schedule) -->
+        <div id="tabSchedule" class="home-tab">
+          <div class="tab-header">
+            <p class="kicker">GIÁO ÁN TUẦN CÁ NHÂN HÓA</p>
+            <h2>Kế hoạch chạy bộ &amp; bổ trợ</h2>
+            <p class="hero-sub" id="scheduleSummaryText">Tự động tối ưu theo hạng &amp; mục tiêu của bạn.</p>
+          </div>
+          <div class="injury-banner hidden" id="scheduleInjuryBanner"></div>
+          <div class="schedule-list" id="scheduleList">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Hồ sơ (Rank, XP, Positioning Chart, History & Assessment) -->
+        <div id="tabProgress" class="home-tab">
+          <div class="tab-header">
+            <p class="kicker">HỒ SƠ &amp; TRÌNH ĐỘ</p>
+            <h2>Hồ sơ Runner của bạn</h2>
+          </div>
+
+          <!-- Unevaluated Prompt (inside Hồ sơ when not yet assessed) -->
+          <div class="unevaluated-card hidden" id="profileUnevaluatedCard">
+            <div class="uneval-top">
+              <span class="rank-emblem">❓</span>
+              <div>
+                <span class="rank-kicker">HẠNG HIỆN TẠI</span>
+                <h2 class="uneval-title">Chưa đánh giá</h2>
+                <p class="profile-tagline">Hoàn thành đánh giá nhanh để xác định hạng và tối ưu giáo án tuần.</p>
+              </div>
+            </div>
+            <button type="button" class="btn-strava-start btn-compact-cta" id="profileStartAssessBtn">
+              <span>Đánh giá trình độ</span>
+            </button>
+          </div>
+
+          <!-- Full Rank & Bio Profile Card -->
+          <div class="profile-detail-card" id="profileDetailCard">
+            <div class="profile-top">
+              <div class="rank-identity">
+                <span class="rank-emblem lg" id="profileRankEmblem">❓</span>
+                <div>
+                  <span class="rank-kicker">HẠNG HIỆN TẠI</span>
+                  <h3 class="rank-name" id="profileRankName">Chưa đánh giá</h3>
+                  <p class="profile-tagline" id="profileRankTagline">Hoàn thành đánh giá để xem hạng và biểu đồ định vị.</p>
+                </div>
+              </div>
+              <span class="xp-total-badge" id="profileXpBadge">0 XP</span>
+            </div>
+
+            <div class="xp-bar-row">
+              <span id="profileXpProgressText">0 / 300 XP</span>
+              <span id="profileXpNeededText">Chưa xếp hạng</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="profileXpBar" style="width: 0%"></div>
+            </div>
+
+            <!-- Persistent Bell-Curve Positioning Chart in Profile -->
+            <div class="bell-chart-card profile-bell-chart hidden" id="profileBellCard">
+              <div class="bell-chart-stage">
+                <svg class="bell-svg" viewBox="0 0 340 130" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="profileBellGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#94a3b8" />
+                      <stop offset="28%" stop-color="#38bdf8" />
+                      <stop offset="55%" stop-color="#b8ff3b" />
+                      <stop offset="76%" stop-color="#fc4c02" />
+                      <stop offset="100%" stop-color="#facc15" />
+                    </linearGradient>
+                    <clipPath id="profileBellClip">
+                      <rect id="profileBellClipRect" x="0" y="0" width="0" height="130" />
+                    </clipPath>
+                  </defs>
+                  <line x1="95.2" y1="18" x2="95.2" y2="112" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3" />
+                  <line x1="163.2" y1="18" x2="163.2" y2="112" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3" />
+                  <line x1="231.2" y1="18" x2="231.2" y2="112" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3" />
+                  <line x1="289" y1="18" x2="289" y2="112" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3" />
+                  <path d="M 6 112 C 45 112, 82 96, 118 52 C 145 20, 175 18, 202 50 C 238 92, 280 109, 334 112 L 334 112 L 6 112 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+                  <path d="M 6 112 C 45 112, 82 96, 118 52 C 145 20, 175 18, 202 50 C 238 92, 280 109, 334 112 L 334 112 L 6 112 Z" fill="url(#profileBellGrad)" fill-opacity="0.34" stroke="url(#profileBellGrad)" stroke-width="2.5" clip-path="url(#profileBellClip)" />
+                  <line x1="6" y1="112" x2="334" y2="112" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+                </svg>
+                <div class="bell-marker" id="profileBellMarker" style="left: 0%">
+                  <span class="bell-marker-tag">Vị trí của bạn</span>
+                  <span class="bell-marker-dot"></span>
+                  <span class="bell-marker-stem"></span>
+                </div>
+              </div>
+              <div class="bell-axis-labels" id="profileBellAxis">
+                <span data-rank="newbie">Newbie</span>
+                <span data-rank="intermediate">P.Trào</span>
+                <span data-rank="strong">P.T Mạnh</span>
+                <span data-rank="semipro">B.Chuyên</span>
+                <span data-rank="pro">C.Nghiệp</span>
+              </div>
+              <p class="bell-position-caption" id="profileBellCaption"></p>
+            </div>
+
+            <div class="profile-reason-note hidden" id="profileReasonNote"></div>
+
+            <div class="profile-bio-grid" id="profileBioGrid"></div>
+
+            <div class="profile-actions-col">
+              <button type="button" class="btn-strava-start btn-compact-cta" id="updateAssessBtn">
+                <span>Cập nhật đánh giá &amp; PB</span>
+              </button>
+              <div class="profile-actions">
+                <button type="button" class="btn-outline-sm" id="retakeBasicBtn">Sửa hồ sơ cơ bản</button>
+                <button type="button" class="btn-text-danger" id="resetProgressBtn">Đặt lại dữ liệu</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <span class="stat-tile-label">Buổi hoàn thành</span>
+              <strong class="stat-tile-value orange" id="statTotalSessions">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-label">Tổng thời gian</span>
+              <strong class="stat-tile-value lime" id="statTotalMinutes">0p</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-label">Mục tiêu tuần</span>
+              <strong class="stat-tile-value" id="statWeeklyDone">0/3</strong>
+            </div>
+          </div>
+
+          <div class="history-section">
+            <h3>Lịch sử buổi tập</h3>
+            <ul class="history-list" id="historyList"></ul>
+          </div>
+        </div>
+      </main>
+
+      <!-- Mobile Bottom Navigation Bar (fixed on mobile, hidden on desktop >= 768px) -->
+      <nav class="bottom-nav" aria-label="Điều hướng ứng dụng">
+        <button type="button" class="bottom-nav-btn active" data-tab="tabWorkouts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+          <span>Tập ngay</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-tab="tabSchedule">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Giáo án</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-tab="tabProgress">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Hồ sơ</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ==================== VIEW 2: GROUP DETAIL ==================== -->
+    <section id="viewDetail" class="view" aria-label="Danh sách bài tập nhóm cơ">
+      <header class="detail-header">
+        <button type="button" class="back-btn" id="detailBackBtn" aria-label="Quay lại trang chủ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="20" height="20">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Quay lại</span>
+        </button>
+        <span class="detail-level-pill" id="detailLevelPill">Hạng: Newbie</span>
+      </header>
+
+      <main class="detail-body">
+        <div class="detail-hero" id="detailHero">
+          <span class="detail-tag" id="detailTag">NHÓM CƠ</span>
+          <h1 id="detailTitle">Core (Cơ bụng &amp; Lưng dưới)</h1>
+          <p id="detailDesc">Tăng khả năng giữ thẳng thân người và ổn định khung chậu khi chạy đường dài.</p>
+          <div class="detail-metrics">
+            <div class="metric-chip">
+              <strong id="detailTotalTime">~4 phút</strong>
+              <span>Tổng dự kiến</span>
+            </div>
+            <div class="metric-chip">
+              <strong id="detailExCount">5 bài</strong>
+              <span>Số bài tập</span>
+            </div>
+            <div class="metric-chip">
+              <strong id="detailRestTime">15s</strong>
+              <span>Nghỉ giữa bài</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-list-head">
+          <h2>Danh sách bài tập</h2>
+          <span>Tư thế chuẩn</span>
+        </div>
+
+        <div class="exercise-list" id="detailExerciseList"></div>
+      </main>
+
+      <div class="sticky-start-bar">
+        <button type="button" class="btn-strava-start" id="startWorkoutBtn">
+          <span class="record-dot" aria-hidden="true"></span>
+          <span>Bắt đầu tập</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ACTIVE WORKOUT (STRAVA STYLE) ==================== -->
+    <section id="viewWorkout" class="view view-fullscreen" aria-label="Màn hình tập luyện">
+      <div class="countdown-overlay hidden" id="countdownOverlay" aria-live="assertive">
+        <p class="countdown-label" id="countdownGroupLabel">CHUẨN BỊ VÀO BÀI</p>
+        <div class="countdown-number" id="countdownNumber">3</div>
+        <p class="countdown-first-ex" id="countdownFirstEx">Bài đầu tiên: Plank chuẩn</p>
+      </div>
+
+      <div class="workout-top">
+        <div class="workout-top-row">
+          <div class="workout-meta-left">
+            <span class="workout-group-name" id="workoutGroupName">Core</span>
+            <span class="workout-step-badge" id="workoutStepBadge">Bài 1 / 5</span>
+          </div>
+          <button type="button" class="workout-sound-btn" id="workoutSoundBtn" aria-label="Bật tắt âm thanh">
+            <span id="workoutSoundIcon">🔊</span>
+          </button>
+        </div>
+        <div class="overall-progress-track" aria-label="Tiến độ tổng buổi tập">
+          <div class="overall-progress-fill" id="overallProgressFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="workout-stage" id="workoutStage" data-phase="work">
+        <div class="phase-banner" id="workoutPhaseBanner">ĐANG TẬP</div>
+
+        <div class="big-timer-wrap">
+          <div class="big-timer-digits" id="workoutTimerDigits">00:30</div>
+          <div class="phase-bar-track">
+            <div class="phase-bar-fill" id="phaseBarFill" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="active-card">
+          <div class="active-svg-stage" id="workoutSvgStage"></div>
+          <div class="active-info">
+            <div class="active-name-row">
+              <h2 id="workoutExName">Plank chuẩn</h2>
+              <span class="active-dosage" id="workoutExDosage">30 giây</span>
+            </div>
+            <p class="active-tip" id="workoutExTip">Giữ thân người thẳng từ đầu đến gót, không võng lưng.</p>
+          </div>
+        </div>
+
+        <div class="up-next-bar" id="upNextBar">
+          <span class="up-next-label">TIẾP THEO</span>
+          <span class="up-next-name" id="upNextName">Dead Bug (Bọ chết) • 30s</span>
+        </div>
+      </div>
+
+      <div class="workout-controls">
+        <button type="button" class="ctrl-btn ctrl-end" id="holdEndBtn" title="Giữ 1.1 giây để kết thúc">
+          <span class="hold-fill" id="holdEndFill"></span>
+          <span class="ctrl-content">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+            </svg>
+            <span id="holdEndLabel">Giữ để kết thúc</span>
+          </span>
+        </button>
+
+        <button type="button" class="ctrl-btn ctrl-primary" id="workoutPauseBtn">
+          <svg id="wkPauseIcon" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+            <rect x="6" y="4" width="4.5" height="16" rx="1.2" />
+            <rect x="13.5" y="4" width="4.5" height="16" rx="1.2" />
+          </svg>
+          <svg id="wkPlayIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+            <path d="M7 4.5v15l12-7.5-12-7.5z" />
+          </svg>
+          <span id="wkPauseLabel">Tạm dừng</span>
+        </button>
+
+        <button type="button" class="ctrl-btn ctrl-next" id="workoutNextBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="22" height="22">
+            <polygon points="5 4 15 12 5 20 5 4" fill="currentColor" />
+            <line x1="19" y1="5" x2="19" y2="19" />
+          </svg>
+          <span>Bài tiếp theo</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: POST-WORKOUT SUMMARY & FEEDBACK ==================== -->
+    <section id="viewSummary" class="view view-fullscreen" aria-label="Tổng kết & đánh giá buổi tập">
+      <div class="summary-wrap summary-scrollable">
+        <div class="summary-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" width="36" height="36">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <p class="kicker">TỔNG KẾT BUỔI TẬP</p>
+        <h1 id="summaryHeadline">Hoàn thành xuất sắc!</h1>
+
+        <div class="summary-stats">
+          <div class="summary-stat-card">
+            <span class="summary-stat-label">Thời gian</span>
+            <strong class="summary-stat-value orange" id="summaryTime">04:15</strong>
+          </div>
+          <div class="summary-stat-card">
+            <span class="summary-stat-label">Bài hoàn thành</span>
+            <strong class="summary-stat-value lime" id="summaryCompleted">5 / 5</strong>
+          </div>
+          <div class="summary-stat-card summary-stat-wide">
+            <span class="summary-stat-label">Nhóm cơ • Điểm kinh nghiệm (XP)</span>
+            <div class="summary-group-row">
+              <strong class="summary-stat-value" id="summaryGroup">Core</strong>
+              <span class="xp-preview-pill" id="summaryXpPreview">+120 XP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback-card">
+          <div class="feedback-block">
+            <div class="feedback-label-row">
+              <label for="completionSlider">Mức độ hoàn thành</label>
+              <strong id="completionPctVal" class="accent-lime">100%</strong>
+            </div>
+            <input type="range" id="completionSlider" class="range-slider" min="0" max="100" step="5" value="100" />
+            <div class="quick-pct-row">
+              <button type="button" class="quick-chip" data-pct="50">Khó theo kịp (50%)</button>
+              <button type="button" class="quick-chip" data-pct="80">Gần đủ (80%)</button>
+              <button type="button" class="quick-chip active" data-pct="100">Đủ 100%</button>
+            </div>
+          </div>
+
+          <div class="feedback-block">
+            <div class="feedback-label-row">
+              <span>Mức độ gắng sức (RPE)</span>
+              <strong id="rpeLabelVal" class="accent-orange">6 • Khá thử thách</strong>
+            </div>
+            <div class="rpe-grid" id="rpeGrid" role="radiogroup" aria-label="Chọn mức độ gắng sức RPE từ 1 đến 10"></div>
+          </div>
+
+          <div class="feedback-block">
+            <label for="workoutNoteInput" class="note-label">Ghi chú (tùy chọn)</label>
+            <input type="text" id="workoutNoteInput" class="text-input" maxlength="100" placeholder="Ghi nhận cảm giác cơ thể sau buổi tập..." />
+          </div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" class="btn-strava-start" id="saveFeedbackBtn">
+            <span id="saveFeedbackLabel">Hoàn thành &amp; Lưu (+120 XP)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Level-Up Celebration Modal -->
+  <div class="modal-backdrop hidden" id="levelUpModal" role="dialog" aria-modal="true" aria-labelledby="levelUpTitle">
+    <div class="modal-card">
+      <p class="kicker">CHÚC MỪNG LÊN HẠNG MỚI!</p>
+      <div class="levelup-badge" id="levelUpBadge">⚡</div>
+      <h2 id="levelUpTitle">Phong trào</h2>
+      <p class="hero-sub" id="levelUpDesc">Giáo án tuần và thời lượng bài tập của bạn đã được nâng cấp tự động!</p>
+      <button type="button" class="btn-strava-start" id="closeLevelUpBtn">
+        <span>TUYỆT VỜI! TIẾP TỤC</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js?v=11"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>
