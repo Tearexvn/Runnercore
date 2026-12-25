@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=24" />
 </head>
 <body>
   <div class="app-shell">
@@ -44,20 +44,27 @@
             <h1>Chỉ số cơ thể &amp; giới tính</h1>
             <p class="hero-sub">Dùng để thiết lập hồ sơ cá nhân và thang đánh giá phù hợp.</p>
 
-            <div class="input-card-grid">
-              <label class="metric-input-card">
-                <span>Chiều cao (cm)</span>
-                <input type="number" id="inputHeight" min="120" max="220" value="168" inputmode="numeric" />
-              </label>
-              <label class="metric-input-card">
-                <span>Cân nặng (kg)</span>
-                <input type="number" id="inputWeight" min="35" max="150" value="62" inputmode="numeric" />
-              </label>
+            <div class="bio-wheel-grid">
+              <div class="wheel-card wheel-card-compact">
+                <div class="wheel-card-head">
+                  <strong>Chiều cao</strong>
+                  <span class="wheel-live-val" id="heightLiveVal">170 cm</span>
+                </div>
+                <div class="wheel-picker-wrap" id="heightWheelWrap"></div>
+              </div>
+
+              <div class="wheel-card wheel-card-compact">
+                <div class="wheel-card-head">
+                  <strong>Cân nặng</strong>
+                  <span class="wheel-live-val" id="weightLiveVal">65 kg</span>
+                </div>
+                <div class="wheel-picker-wrap" id="weightWheelWrap"></div>
+              </div>
             </div>
 
             <div class="bmi-preview" id="bmiPreview">
               <span>Chỉ số BMI</span>
-              <strong id="bmiPreviewVal">22.0 • Cân đối</strong>
+              <strong id="bmiPreviewVal">22.5 • Cân đối</strong>
             </div>
 
             <div class="field-block">
@@ -349,6 +356,171 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW 0C: 5-STEP GARMIN COACH RUNNING PLAN WIZARD ==================== -->
+    <section id="viewPlanWizard" class="view view-fullscreen" aria-label="Thiết lập giáo án chạy bộ">
+      <div class="onboard-shell">
+        <div class="onboard-top">
+          <button type="button" class="back-btn" id="planWizCloseBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="18" height="18">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span>Đóng</span>
+          </button>
+          <span class="detail-level-pill" id="planWizStepBadge">Bước 1 / 5</span>
+        </div>
+
+        <div class="onboard-progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="planWizProgressBar" style="width: 20%"></div>
+          </div>
+        </div>
+
+        <div class="onboard-steps-container">
+          <!-- Step 1: Target Distance (5K / 10K / 21K / 42K) -->
+          <div class="plan-wiz-step active" data-pw-step="1">
+            <p class="kicker">CỰ LY MỤC TIÊU</p>
+            <h1>Bạn muốn chinh phục cự ly nào?</h1>
+            <p class="hero-sub">Giáo án sẽ tự động phân kỳ khối lượng và nhịp độ theo đúng cự ly này.</p>
+
+            <div class="choice-grid" data-pw-choice="goal">
+              <button type="button" class="choice-card" data-value="5k">
+                <strong>⚡ 5K (5 km)</strong>
+                <span>Tối ưu tốc độ ngưỡng, guồng chân và sức bền tốc độ</span>
+              </button>
+              <button type="button" class="choice-card selected" data-value="10k">
+                <strong>🏃 10K (10 km)</strong>
+                <span>Cân bằng chạy nền tảng, Tempo và chạy dài cuối tuần</span>
+              </button>
+              <button type="button" class="choice-card" data-value="21k">
+                <strong>🏅 Half Marathon (21K)</strong>
+                <span>Phát triển sức bền đường dài và độ ổn định pace</span>
+              </button>
+              <button type="button" class="choice-card" data-value="42k">
+                <strong>🏆 Full Marathon (42K)</strong>
+                <span>Khối lượng tuần bài bản, Long Run dài và tuần giảm tải Taper</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Current Running Baseline (Weekly KM + Current Pace Wheels) -->
+          <div class="plan-wiz-step" data-pw-step="2">
+            <p class="kicker">NỀN TẢNG HIỆN TẠI</p>
+            <h1>Khối lượng &amp; pace trung bình hiện tại?</h1>
+            <p class="hero-sub">Dùng làm cơ sở tính ngưỡng Easy, Tempo và Interval phù hợp với cơ thể bạn.</p>
+
+            <div class="wheel-card" style="margin-bottom: 12px;">
+              <div class="wheel-card-head">
+                <strong>Số km chạy mỗi tuần</strong>
+                <span class="wheel-live-val" id="pwKmLiveVal">20 km</span>
+              </div>
+              <div class="wheel-picker-wrap" id="pwKmWheelWrap"></div>
+            </div>
+
+            <div class="wheel-card">
+              <div class="wheel-card-head">
+                <strong>Pace trung bình hiện tại</strong>
+                <span class="wheel-live-val" id="pwPaceLiveVal">6:00 /km</span>
+              </div>
+              <div class="wheel-picker-wrap" id="pwPaceWheelWrap"></div>
+            </div>
+          </div>
+
+          <!-- Step 3: Goal Style (Finish vs Time Target) -->
+          <div class="plan-wiz-step" data-pw-step="3">
+            <p class="kicker">KIỂU MỤC TIÊU</p>
+            <h1>Bạn hướng tới kết quả nào?</h1>
+            <p class="hero-sub">Chọn định hướng phù hợp để thuật toán phân bổ cường độ 80/20 chính xác.</p>
+
+            <div class="choice-grid" data-pw-choice="goalType">
+              <button type="button" class="choice-card selected" data-value="finish">
+                <strong>🛡️ Hoàn thành mục tiêu</strong>
+                <span>Tập trung tăng sức bền để về đích khỏe mạnh, không áp lực đồng hồ.</span>
+              </button>
+              <button type="button" class="choice-card" data-value="time">
+                <strong>⏱️ Chạy theo thành tích</strong>
+                <span>Tối ưu tốc độ và ngưỡng pace để đạt đúng mốc thời gian mong muốn.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Target Finish Time Wheel (ONLY when goalType === 'time') -->
+          <div class="plan-wiz-step" data-pw-step="4">
+            <p class="kicker">MỤC TIÊU THỜI GIAN</p>
+            <h1 id="pwTargetHeading">Mốc thời gian mục tiêu 10K?</h1>
+            <p class="hero-sub">Xoay bánh xe chọn thời gian bạn muốn đạt; pace mục tiêu sẽ tự động tính bên dưới.</p>
+
+            <div class="wheel-card">
+              <div class="wheel-card-head">
+                <strong id="pwTargetCardLabel">Thời gian đích (10K)</strong>
+                <span class="wheel-live-val" id="pwTargetTimeLive">0:50:00</span>
+              </div>
+              <div class="wheel-picker-wrap" id="pwTargetWheelWrap"></div>
+            </div>
+
+            <div class="bmi-preview" style="margin-top: 12px;">
+              <span>Pace mục tiêu tương ứng</span>
+              <strong id="pwTargetPaceLive">5:00 /km</strong>
+            </div>
+
+            <div class="ambitious-note hidden" id="pwAmbitiousNote">
+              Mục tiêu này nhanh hơn pace hiện tại khá nhiều — bạn nên chọn giáo án 12 tuần để cơ thể có đủ thời gian thích nghi an toàn.
+            </div>
+          </div>
+
+          <!-- Step 5: Weekly Schedule, Long Run Day & Duration -->
+          <div class="plan-wiz-step" data-pw-step="5">
+            <p class="kicker">LỊCH CHẠY &amp; THỜI LƯỢNG</p>
+            <h1>Sắp xếp lịch chạy phù hợp với bạn</h1>
+            <p class="hero-sub">Các ngày trống sẽ tự động xen kẽ Tập bổ trợ và Ngày nghỉ hoàn toàn.</p>
+
+            <div class="field-block">
+              <span class="field-label">Số buổi chạy mỗi tuần</span>
+              <div class="pill-choice-row" data-pw-choice="runsPerWeek">
+                <button type="button" class="pill-choice" data-value="3">3 buổi</button>
+                <button type="button" class="pill-choice selected" data-value="4">4 buổi</button>
+                <button type="button" class="pill-choice" data-value="5">5 buổi</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <span class="field-label">Ngày chạy dài (Long Run)</span>
+              <div class="day-picker-row" data-pw-choice="longRunDay">
+                <button type="button" class="day-pick-btn" data-value="0">T2</button>
+                <button type="button" class="day-pick-btn" data-value="1">T3</button>
+                <button type="button" class="day-pick-btn" data-value="2">T4</button>
+                <button type="button" class="day-pick-btn" data-value="3">T5</button>
+                <button type="button" class="day-pick-btn" data-value="4">T6</button>
+                <button type="button" class="day-pick-btn" data-value="5">T7</button>
+                <button type="button" class="day-pick-btn selected" data-value="6">CN</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <span class="field-label">Thời lượng giáo án (6 – 24 tuần)</span>
+              <div class="duration-grid" id="pwDurationGrid" data-pw-choice="durationWeeks">
+                <button type="button" class="pill-choice" data-value="6">6 tuần</button>
+                <button type="button" class="pill-choice" data-value="8">8 tuần</button>
+                <button type="button" class="pill-choice selected" data-value="12">12 tuần</button>
+                <button type="button" class="pill-choice" data-value="16">16 tuần</button>
+                <button type="button" class="pill-choice" data-value="20">20 tuần</button>
+                <button type="button" class="pill-choice" data-value="24">24 tuần</button>
+              </div>
+              <div class="safety-valve-note" id="pwSafetyValveNote">
+                Các mốc thời lượng dưới ngưỡng an toàn sẽ tự động khóa để bảo vệ hệ cơ – gân của bạn.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="onboard-footer">
+          <button type="button" class="btn-onboard-back hidden" id="planWizBackBtn">← Quay lại</button>
+          <button type="button" class="btn-strava-start" id="planWizNextBtn">
+            <span id="planWizNextLabel">Tiếp tục</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== VIEW 1: HOME ==================== -->
     <section id="viewHome" class="view" aria-label="Trang chủ Runner Core">
       <header class="app-header">
@@ -385,42 +557,84 @@
       </header>
 
       <main class="view-body">
-        <!-- Tab 1: Tập ngay (Default — Minimalist & Action-First) -->
+        <!-- Tab 1: Tập ngay (My Priorities + 3 Gradient Carousels of 30-Day Programs) -->
         <div id="tabWorkouts" class="home-tab active">
-          <!-- Today's Recommended Workout Card -->
-          <div class="today-card" id="todayWorkoutCard">
-            <div class="today-card-top">
-              <span class="today-pill" id="todayDayPill">GỢI Ý HÔM NAY</span>
-              <span class="today-dur" id="todayDurationPill">~4 phút</span>
+          <!-- Top Section: Ưu tiên của tôi (max 5 pinned 30-day programs) -->
+          <section class="priority-section" id="prioritySection" aria-label="Ưu tiên của tôi">
+            <div class="priority-head">
+              <div class="priority-title-row">
+                <h2>Ưu tiên của tôi</h2>
+                <span class="priority-count-pill" id="priorityCountPill">1/5</span>
+              </div>
+              <div class="carousel-arrows">
+                <button type="button" class="carousel-arrow-btn" data-carousel-prev="priority" aria-label="Cuộn trái">‹</button>
+                <button type="button" class="carousel-arrow-btn" data-carousel-next="priority" aria-label="Cuộn phải">›</button>
+              </div>
             </div>
-            <h1 class="today-title" id="todayWorkoutTitle">Core (Cơ bụng &amp; Lưng dưới)</h1>
-            <p class="today-desc" id="todayWorkoutDesc">30s/bài • Siết cơ lõi, giữ thẳng thân người khi chạy.</p>
-            <button type="button" class="btn-strava-start btn-compact-cta" id="todayStartBtn" data-open-group="core">
-              <span>Bắt đầu tập</span>
-            </button>
-          </div>
+            <div class="priority-track" id="priorityCarouselTrack" data-carousel-track="priority">
+              <!-- Priority gradient cards + dashed "+" card rendered by app.js -->
+            </div>
+          </section>
 
-          <div class="section-mini-head">
-            <h2>Nhóm bài tập</h2>
-            <p class="hero-sub">Chọn nhóm cơ để vào tập ngay.</p>
-          </div>
-
-          <!-- 4 Muscle Group Cards -->
-          <div class="group-grid" id="groupGrid">
-            <!-- Rendered by app.js -->
+          <div class="carousel-rows-wrap" id="programCarousels">
+            <!-- 3 horizontal gradient carousel rows rendered by app.js -->
           </div>
         </div>
 
-        <!-- Tab 2: Giáo án (Weekly Training & Running Schedule) -->
+        <!-- Tab 2: Giáo án (Dedicated 80/20 Running Plan) -->
         <div id="tabSchedule" class="home-tab">
-          <div class="tab-header">
-            <p class="kicker">GIÁO ÁN TUẦN CÁ NHÂN HÓA</p>
-            <h2>Kế hoạch chạy bộ &amp; bổ trợ</h2>
-            <p class="hero-sub" id="scheduleSummaryText">Tự động tối ưu theo hạng &amp; mục tiêu của bạn.</p>
+          <!-- State A: Not Yet Activated -->
+          <div id="planEmptyState" class="plan-empty-card">
+            <span class="plan-empty-icon" aria-hidden="true">🏃</span>
+            <p class="kicker">GIÁO ÁN CHẠY BỘ CÁ NHÂN</p>
+            <h2>Lộ trình chạy bộ khoa học theo cự ly</h2>
+            <p class="hero-sub">Phân kỳ Base → Build → Peak → Taper theo nguyên tắc 80/20, tự động xen kẽ ngày Tập bổ trợ và Ngày nghỉ hợp lý.</p>
+            <div class="plan-feature-pills">
+              <span class="meta-pill">Nguyên tắc 80/20</span>
+              <span class="meta-pill">5K • 10K • 21K • 42K</span>
+              <span class="meta-pill accent">Tuần giảm tải Taper</span>
+            </div>
+            <button type="button" class="btn-strava-start" id="activatePlanBtn">
+              <span>Thiết lập giáo án chạy bộ</span>
+            </button>
           </div>
-          <div class="injury-banner hidden" id="scheduleInjuryBanner"></div>
-          <div class="schedule-list" id="scheduleList">
-            <!-- Rendered by app.js -->
+
+          <!-- State B: Active Running Plan (Garmin Connect Minimalist Light UI) -->
+          <div id="planActiveState" class="hidden">
+            <!-- Top Weekly Strip Card -->
+            <div class="garmin-week-card">
+              <div class="gc-week-top">
+                <div class="gc-week-title-wrap">
+                  <div class="gc-date-range" id="rollingWindowRange">25/12 – 31/12</div>
+                  <div class="gc-week-meta">
+                    <span id="planOvMeta">Tuần 1/12 • 10K</span>
+                    <span class="adaptive-status-pill" id="planOvAdaptiveBadge">Đúng tiến độ</span>
+                  </div>
+                </div>
+                <div class="gc-top-actions">
+                  <button type="button" class="gc-icon-btn" id="openPlanHistoryBtn" title="Lịch sử giáo án">Lịch sử</button>
+                  <div class="gc-settings-wrap">
+                    <button type="button" class="gc-icon-btn gc-gear-btn" id="planSettingsToggleBtn" aria-label="Cài đặt giáo án" aria-expanded="false">⚙</button>
+                    <div class="gc-settings-menu hidden" id="planSettingsMenu" role="menu">
+                      <button type="button" class="gc-menu-item" id="recreatePlanBtn" role="menuitem">Tạo lại giáo án</button>
+                      <button type="button" class="gc-menu-item danger" id="cancelPlanBtn" role="menuitem">Hủy giáo án</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 7-Day Horizontal Icon Strip -->
+              <div class="gc-strip-grid" id="gcWeekStrip" role="list" aria-label="Tổng quan 7 ngày tới"></div>
+            </div>
+
+            <!-- Adaptive Recalibration Banner (compact, shown when adjusted) -->
+            <div class="adaptive-banner hidden" id="planAdaptiveBanner">
+              <span class="adaptive-banner-icon" id="planAdaptiveIcon" aria-hidden="true">⚡</span>
+              <p id="planAdaptiveText"></p>
+            </div>
+
+            <!-- Minimalist Day-by-Day Timeline List -->
+            <div class="gc-timeline" id="scheduleList"></div>
           </div>
         </div>
 
@@ -572,7 +786,46 @@
       </nav>
     </section>
 
-    <!-- ==================== VIEW 2: GROUP DETAIL ==================== -->
+    <!-- ==================== VIEW 1B: 30-DAY PROGRAM SHEET (LAYERED STACKED CARD) ==================== -->
+    <section id="viewProgram" class="view view-sheet" aria-label="Chi tiết lộ trình 30 ngày">
+      <header class="detail-header">
+        <button type="button" class="back-btn" id="programBackBtn" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="20" height="20">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Quay lại</span>
+        </button>
+        <span class="detail-level-pill" id="programProgressPill">Ngày 0 / 30</span>
+      </header>
+
+      <main class="detail-body">
+        <div class="detail-hero program-hero">
+          <span class="detail-tag" id="programTag">LỘ TRÌNH 30 NGÀY</span>
+          <h1 id="programTitle">Core vững chống mỏi lưng</h1>
+          <p id="programDesc">Ổn định cột sống thắt lưng, chống sụp dáng km cuối.</p>
+
+          <div class="xp-bar-row">
+            <span id="programDiffText">Độ khó: Cơ bản → Khá</span>
+            <span id="programPctText">0% hoàn thành</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="programProgressBar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="plan-legend">
+          <span><i class="pdot pdot-main"></i> Ngày tập chính</span>
+          <span><i class="pdot pdot-rec"></i> Phục hồi nhẹ</span>
+          <span><i class="pdot pdot-rest"></i> Ngày nghỉ</span>
+        </div>
+
+        <div id="programDaysContainer" class="program-blocks-wrap">
+          <!-- Rendered by app.js: 4 weeks + 2 finish days -->
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== VIEW 2: GROUP / DAY DETAIL ==================== -->
     <section id="viewDetail" class="view" aria-label="Danh sách bài tập nhóm cơ">
       <header class="detail-header">
         <button type="button" class="back-btn" id="detailBackBtn" aria-label="Quay lại trang chủ">
@@ -589,18 +842,25 @@
           <span class="detail-tag" id="detailTag">NHÓM CƠ</span>
           <h1 id="detailTitle">Core (Cơ bụng &amp; Lưng dưới)</h1>
           <p id="detailDesc">Tăng khả năng giữ thẳng thân người và ổn định khung chậu khi chạy đường dài.</p>
+
+          <!-- A / B Session Variant Switcher -->
+          <div class="variant-switcher" id="variantSwitcher" role="tablist" aria-label="Chọn biến thể buổi tập">
+            <button type="button" class="variant-btn active" data-variant="A" role="tab" aria-selected="true">Buổi A</button>
+            <button type="button" class="variant-btn" data-variant="B" role="tab" aria-selected="false">Buổi B</button>
+          </div>
+
           <div class="detail-metrics">
             <div class="metric-chip">
-              <strong id="detailTotalTime">~4 phút</strong>
+              <strong id="detailTotalTime">~8 phút</strong>
               <span>Tổng dự kiến</span>
             </div>
             <div class="metric-chip">
-              <strong id="detailExCount">5 bài</strong>
+              <strong id="detailExCount">4 bài</strong>
               <span>Số bài tập</span>
             </div>
             <div class="metric-chip">
-              <strong id="detailRestTime">15s</strong>
-              <span>Nghỉ giữa bài</span>
+              <strong id="detailTotalSets">10 hiệp</strong>
+              <span>Tổng số hiệp</span>
             </div>
           </div>
         </div>
@@ -652,7 +912,8 @@
 
         <div class="big-timer-wrap">
           <div class="big-timer-digits" id="workoutTimerDigits">00:30</div>
-          <div class="phase-bar-track">
+          <div class="tempo-live-line" id="workoutTempoLine">Nhịp độ: Giữ tĩnh, thở đều</div>
+          <div class="phase-bar-track" id="phaseBarTrack">
             <div class="phase-bar-fill" id="phaseBarFill" style="width: 100%"></div>
           </div>
         </div>
@@ -661,8 +922,11 @@
           <div class="active-svg-stage" id="workoutSvgStage"></div>
           <div class="active-info">
             <div class="active-name-row">
-              <h2 id="workoutExName">Plank chuẩn</h2>
-              <span class="active-dosage" id="workoutExDosage">30 giây</span>
+              <div class="active-title-wrap">
+                <h2 id="workoutExName">Plank chuẩn</h2>
+                <span class="side-badge hidden" id="workoutSideBadge">BÊN TRÁI</span>
+              </div>
+              <span class="active-dosage" id="workoutExDosage">Hiệp 1 / 3</span>
             </div>
             <p class="active-tip" id="workoutExTip">Giữ thân người thẳng từ đầu đến gót, không võng lưng.</p>
           </div>
@@ -692,6 +956,9 @@
           </svg>
           <svg id="wkPlayIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
             <path d="M7 4.5v15l12-7.5-12-7.5z" />
+          </svg>
+          <svg id="wkCheckIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="28" height="28">
+            <polyline points="20 6 9 17 4 12" />
           </svg>
           <span id="wkPauseLabel">Tạm dừng</span>
         </button>
@@ -770,6 +1037,234 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== VIEW 5B: RUN DAY DETAIL & LOG SHEET ==================== -->
+    <section id="viewRunDetail" class="view view-sheet" aria-label="Chi tiết buổi chạy">
+      <header class="detail-header">
+        <button type="button" class="back-btn" id="runDetailBackBtn" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="20" height="20">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Quay lại</span>
+        </button>
+        <span class="detail-level-pill" id="runDetailDayPill">Tuần 1 • Thứ 3</span>
+      </header>
+
+      <main class="detail-body">
+        <div class="detail-hero">
+          <span class="detail-tag" id="runDetailKind">CHẠY NHẸ (EASY)</span>
+          <h1 id="runDetailTitle">Chạy nhẹ 5 km</h1>
+          <p id="runDetailCue">Duy trì nhịp dễ nói chuyện trọn câu, bước chân nhẹ và gọn.</p>
+
+          <div class="review-metrics-grid">
+            <div class="metric-chip">
+              <strong id="runDetailTargetKm">5 km</strong>
+              <span>Mục tiêu</span>
+            </div>
+            <div class="metric-chip">
+              <strong id="runDetailPace" style="font-size:0.84rem">6:25–7:10/km</strong>
+              <span>Nhịp độ khuyến nghị</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logged Summary (visible when already completed) -->
+        <div class="feedback-card hidden" id="runLoggedCard">
+          <div class="feedback-label-row" style="margin-bottom:0">
+            <span>Kết quả đã ghi nhận</span>
+            <strong class="accent-lime" id="runLoggedXp">+85 XP</strong>
+          </div>
+          <div class="review-metrics-grid" id="runLoggedMetrics">
+            <div class="metric-chip">
+              <strong id="runLoggedKm">5.2 km</strong>
+              <span>Thực tế</span>
+            </div>
+            <div class="metric-chip" id="runLoggedExtraChip">
+              <strong id="runLoggedExtraVal">6:25 /km</strong>
+              <span id="runLoggedExtraLabel">Pace trung bình</span>
+            </div>
+            <div class="metric-chip">
+              <strong id="runLoggedRpe" class="accent-orange">5/10</strong>
+              <span>Gắng sức (RPE)</span>
+            </div>
+          </div>
+          <div class="review-note-box hidden" id="runLoggedFastestBox"></div>
+          <div class="review-note-box hidden" id="runLoggedNote"></div>
+        </div>
+
+        <!-- Quick Run Log Form -->
+        <div class="feedback-card" id="runLogFormCard">
+          <div class="feedback-block">
+            <label for="runActualKmInput" class="note-label" id="runActualKmLabel">Quãng đường thực tế đã chạy (km)</label>
+            <input type="number" id="runActualKmInput" class="text-input" step="0.1" min="0.5" max="100" value="5" inputmode="decimal" />
+          </div>
+
+          <!-- Steady Run Only: 2-Column Average Pace Wheel Picker -->
+          <div class="feedback-block" id="runSteadyFields">
+            <div class="wheel-card run-pace-wheel-card">
+              <div class="wheel-card-head">
+                <strong>Pace trung bình hôm nay</strong>
+                <span class="wheel-live-val" id="runAvgPaceLiveVal">6:25 /km</span>
+              </div>
+              <div class="wheel-picker-wrap" id="runAvgPaceWheelWrap"></div>
+            </div>
+          </div>
+
+          <!-- Speedwork Only: 1-Tap Interval Outcome + Optional Fastest 1km -->
+          <div class="feedback-block hidden" id="runSpeedFields">
+            <span class="note-label">Đánh giá các tổ tốc độ</span>
+            <div class="outcome-stack" id="runIntervalOutcomeGroup" role="radiogroup" aria-label="Đánh giá tổ tốc độ">
+              <button type="button" class="outcome-card selected" data-interval-outcome="solid">
+                <span class="outcome-dot ok"></span>
+                <div>
+                  <strong>Hoàn thành trọn vẹn &amp; giữ đều tốc độ</strong>
+                  <span>Đạt đủ số tổ theo kế hoạch, nhịp chạy ổn định.</span>
+                </div>
+              </button>
+              <button type="button" class="outcome-card" data-interval-outcome="faded">
+                <span class="outcome-dot warn"></span>
+                <div>
+                  <strong>Hoàn thành đủ số tổ nhưng hụt sức ở cuối</strong>
+                  <span>Chạy đủ tổ nhưng các tổ cuối chậm rõ rệt.</span>
+                </div>
+              </button>
+              <button type="button" class="outcome-card" data-interval-outcome="incomplete">
+                <span class="outcome-dot bad"></span>
+                <div>
+                  <strong>Chưa hoàn thành đủ số tổ / Quá nặng</strong>
+                  <span>Phải dừng sớm hoặc không thể giữ tốc độ mục tiêu.</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="feedback-block" style="margin-top: 12px; margin-bottom: 0;">
+              <label for="runFastestKmInput" class="note-label">Pace km nhanh nhất (tùy chọn — không bắt buộc)</label>
+              <input type="text" id="runFastestKmInput" class="text-input" maxlength="10" placeholder="VD: 4:45 (ghi lại lap 1km nhanh nhất trên Strava)" />
+            </div>
+          </div>
+
+          <div class="feedback-block">
+            <div class="feedback-label-row">
+              <span>Mức độ gắng sức (RPE)</span>
+              <strong id="runRpeLabelVal" class="accent-orange">5 • Vừa sức</strong>
+            </div>
+            <div class="rpe-grid" id="runRpeGrid" role="radiogroup" aria-label="Chọn RPE buổi chạy"></div>
+          </div>
+
+          <div class="feedback-block">
+            <label for="runNoteInput" class="note-label">Ghi chú buổi chạy (tùy chọn)</label>
+            <input type="text" id="runNoteInput" class="text-input" maxlength="100" placeholder="VD: Thời tiết mát, nhịp tim ổn định..." />
+          </div>
+        </div>
+      </main>
+
+      <div class="sticky-start-bar">
+        <button type="button" class="btn-strava-start" id="saveRunLogBtn">
+          <span id="saveRunLogLabel">Hoàn thành buổi chạy (+80 XP)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5C: PLAN HISTORY SHEET ==================== -->
+    <section id="viewPlanHistory" class="view" aria-label="Lịch sử giáo án chạy bộ">
+      <header class="detail-header">
+        <button type="button" class="back-btn" id="planHistoryBackBtn" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="20" height="20">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Quay lại</span>
+        </button>
+        <span class="detail-level-pill" id="planHistoryCountPill">0 buổi</span>
+      </header>
+
+      <main class="detail-body">
+        <div class="detail-hero">
+          <span class="detail-tag">LỊCH SỬ GIÁO ÁN</span>
+          <h1>Các ngày đã qua &amp; Đã hoàn thành</h1>
+          <p>Bấm vào buổi chạy đã hoàn thành để xem lại chi tiết quãng đường, RPE và ghi chú.</p>
+        </div>
+
+        <div class="schedule-list" id="planHistoryList"></div>
+      </main>
+    </section>
+
+    <!-- ==================== VIEW 5D: PRIORITY PICKER BOTTOM SHEET ==================== -->
+    <section id="viewPriorityPicker" class="view view-sheet" aria-label="Chọn lộ trình ưu tiên">
+      <header class="detail-header">
+        <button type="button" class="back-btn" id="priorityPickerBackBtn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="20" height="20">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Quay lại</span>
+        </button>
+        <span class="detail-level-pill" id="priorityPickerCountPill">1 / 5 đã ghim</span>
+      </header>
+
+      <main class="detail-body">
+        <div class="detail-hero">
+          <span class="detail-tag">ƯU TIÊN CỦA TÔI</span>
+          <h1>Thêm lộ trình 30 ngày</h1>
+          <p>Ghim tối đa 5 lộ trình tập bổ trợ để truy cập nhanh và theo dõi tiến độ ngay đầu trang.</p>
+        </div>
+
+        <div id="priorityPickerList"></div>
+      </main>
+    </section>
+
+    <!-- ==================== VIEW 5: COMPLETED SESSION REVIEW ==================== -->
+    <section id="viewReview" class="view" aria-label="Xem lại buổi tập đã hoàn thành">
+      <header class="detail-header">
+        <button type="button" class="back-btn" id="reviewBackBtn" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="20" height="20">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Quay lại</span>
+        </button>
+        <span class="detail-level-pill" id="reviewDatePill">Đã hoàn thành</span>
+      </header>
+
+      <main class="detail-body">
+        <div class="detail-hero review-hero">
+          <span class="detail-tag" id="reviewTag">BUỔI TẬP ĐÃ HOÀN THÀNH</span>
+          <h1 id="reviewTitle">Core A — Chống võng lưng</h1>
+          <p id="reviewSubtitle">Hoàn thành lúc 20:30 • Hạng Phong trào</p>
+
+          <div class="review-metrics-grid">
+            <div class="metric-chip">
+              <strong id="reviewDuration">08:20</strong>
+              <span>Thời lượng</span>
+            </div>
+            <div class="metric-chip">
+              <strong id="reviewXp" class="accent-lime">+95 XP</strong>
+              <span>Điểm XP</span>
+            </div>
+            <div class="metric-chip">
+              <strong id="reviewCompletion">100%</strong>
+              <span>Hoàn thành</span>
+            </div>
+            <div class="metric-chip">
+              <strong id="reviewRpe" class="accent-orange">7/10</strong>
+              <span>Gắng sức (RPE)</span>
+            </div>
+          </div>
+
+          <div class="review-note-box hidden" id="reviewNoteBox"></div>
+        </div>
+
+        <div class="detail-list-head">
+          <h2>Các bài tập đã thực hiện</h2>
+          <span id="reviewExCount">4 bài</span>
+        </div>
+
+        <div class="exercise-list" id="reviewExerciseList"></div>
+      </main>
+
+      <div class="sticky-start-bar">
+        <button type="button" class="btn-secondary-full btn-repeat-workout" id="repeatSessionBtn">
+          ↻ Tập lại buổi này
+        </button>
+      </div>
+    </section>
   </div>
 
   <!-- Level-Up Celebration Modal -->
@@ -788,7 +1283,7 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="data.js?v=24"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>
